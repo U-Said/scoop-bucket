@@ -7,15 +7,19 @@ A [Scoop](https://scoop.sh) bucket for Windows apps published by U-Said.
 | App | Description | Windows builds |
 | --- | --- | --- |
 | [dupanel](bucket/dupanel.json) | Dual-pane file manager with F3-F8 keyboard shortcuts ([dupanel.dev](https://dupanel.dev)) | x64, ARM64 |
+| [noteforce](bucket/noteforce.json) | Colour notes and checklists with sync ([noteforce.app](https://noteforce.app)) | x64, ARM64 |
 
-DuPanel is portable: Scoop downloads the official zip from the GitHub release, checks its SHA-256 hash and adds a Start menu shortcut under "Scoop Apps". On Windows on ARM, Scoop picks the native ARM64 build.
+Scoop downloads the official zip from the GitHub release, checks its SHA-256 hash and adds a Start menu shortcut under "Scoop Apps". On Windows on ARM, Scoop picks the native ARM64 build.
 
 ## Add the bucket and install
 
 ```pwsh
 scoop bucket add u-said https://github.com/U-Said/scoop-bucket
 scoop install u-said/dupanel
+scoop install u-said/noteforce
 ```
+
+NoteForce needs the Microsoft Visual C++ Redistributable (x64 or ARM64). Most PCs already have it; if NoteForce does not start, install it from [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) or with `scoop bucket add extras` and `scoop install extras/vcredist2022`.
 
 ## Update and uninstall
 
@@ -25,21 +29,24 @@ scoop uninstall dupanel        # keeps settings in ~\scoop\persist\dupanel
 scoop uninstall -p dupanel     # also deletes the saved settings
 ```
 
-Close DuPanel before `scoop update` or `scoop uninstall`. Scoop skips apps that are still running.
+Close the app before `scoop update` or `scoop uninstall`. Scoop skips apps that are still running.
 
 ## Where settings are kept
 
-DuPanel keeps `DuPanel.json` next to `DuPanel.exe`. Scoop copies this file to `~\scoop\persist\dupanel` before an update or uninstall and copies it back on install. DuPanel saves settings by writing a new file and renaming it, so the usual `persist` hard link would not keep them.
+- DuPanel keeps `DuPanel.json` next to `DuPanel.exe`. Scoop copies this file to `~\scoop\persist\dupanel` before an update or uninstall and copies it back on install. DuPanel saves settings by writing a new file and renaming it, so the usual `persist` hard link would not keep them.
+- NoteForce keeps notes and settings in `%APPDATA%\U-Said\NoteForce`, outside the Scoop folder. `scoop uninstall noteforce` does not delete them.
 
 ## Good to know
 
-- DuPanel is not code-signed.
-- DuPanel has no built-in updater. Use `scoop update`.
+- DuPanel and NoteForce are not code-signed.
+- DuPanel has no built-in updater. NoteForce shows when a new version is out. Update both with `scoop update`.
+- `noteforce` follows the release marked "latest" on GitHub.
 
 ## Problems
 
 - Problems with the manifest (download, hash, install): [open an issue here](https://github.com/U-Said/scoop-bucket/issues).
 - Problems with DuPanel itself: [DuPanel issues](https://github.com/U-Said/DuPanel-releases/issues).
+- Problems with NoteForce itself: [NoteForce issues](https://github.com/U-Said/NoteForce-releases/issues).
 
 ## For maintainers
 
@@ -48,4 +55,4 @@ DuPanel keeps `DuPanel.json` next to `DuPanel.exe`. Scoop copies this file to `~
 - If release assets are replaced under the same tag, the pinned hash no longer matches. Open an issue titled `<app>@<version>: hash check failed`. The Issues workflow downloads the file again and commits the new hash to `main`; it opens a pull request only if the direct push is refused.
 - Local checks need Scoop. Run `.\bin\checkver.ps1`, `.\bin\checkhashes.ps1` and `.\bin\formatjson.ps1`. Run `.\bin\test.ps1` with the Pester and BuildHelpers modules installed.
 
-The manifests in this repository are released under the [Unlicense](LICENSE). DuPanel itself is freeware with its own terms.
+The manifests in this repository are released under the [Unlicense](LICENSE). DuPanel and NoteForce have their own terms ([dupanel.dev/terms](https://dupanel.dev/terms), [noteforce.app/terms](https://noteforce.app/terms)).
