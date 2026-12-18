@@ -7,7 +7,7 @@ A [Scoop](https://scoop.sh) bucket for Windows apps published by U-Said.
 | App | Description | Windows builds |
 | --- | --- | --- |
 | [dupanel](bucket/dupanel.json)<br><sub>Version 1.22</sub><!--v:dupanel--> | Dual-pane file manager with F3-F8 keyboard shortcuts ([dupanel.dev](https://dupanel.dev)) | x64, ARM64 |
-| [noteforce](bucket/noteforce.json)<br><sub>Version 1.7.0</sub><!--v:noteforce--> | Colour notes and checklists with sync ([noteforce.app](https://noteforce.app)) | x64, ARM64 |
+| [noteforce](bucket/noteforce.json)<br><sub>Version 1.8.1</sub><!--v:noteforce--> | Colour notes and checklists with sync ([noteforce.app](https://noteforce.app)) | x64, ARM64 |
 
 Scoop downloads the official zip from the GitHub release, checks its SHA-256 hash and adds a Start menu shortcut under "Scoop Apps". On Windows on ARM, Scoop picks the native ARM64 build.
 
@@ -18,8 +18,6 @@ scoop bucket add u-said https://github.com/U-Said/scoop-bucket
 scoop install u-said/dupanel
 scoop install u-said/noteforce
 ```
-
-NoteForce needs the Microsoft Visual C++ Redistributable (x64 or ARM64). Most PCs already have it; if NoteForce does not start, install it from [Microsoft](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) or with `scoop bucket add extras` and `scoop install extras/vcredist2022`.
 
 ## Update and uninstall
 
