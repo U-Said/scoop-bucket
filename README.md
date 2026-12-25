@@ -6,7 +6,7 @@ A [Scoop](https://scoop.sh) bucket for Windows apps published by U-Said.
 
 | App | Description | Windows builds |
 | --- | --- | --- |
-| [dupanel](bucket/dupanel.json)<br><sub>Version 1.24</sub><!--v:dupanel--> | Dual-pane file manager with F3-F8 keyboard shortcuts ([dupanel.dev](https://dupanel.dev)) | x64, ARM64 |
+| [dupanel](bucket/dupanel.json)<br><sub>Version 1.25</sub><!--v:dupanel--> | Dual-pane file manager with F3-F8 keyboard shortcuts ([dupanel.dev](https://dupanel.dev)) | x64, ARM64 |
 | [noteforce](bucket/noteforce.json)<br><sub>Version 1.8.1</sub><!--v:noteforce--> | Colour notes and checklists with sync ([noteforce.app](https://noteforce.app)) | x64, ARM64 |
 
 Scoop downloads the official zip from the GitHub release, checks its SHA-256 hash and adds a Start menu shortcut under "Scoop Apps". On Windows on ARM, Scoop picks the native ARM64 build.
